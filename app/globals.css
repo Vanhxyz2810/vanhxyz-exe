@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import terminal theme */
+@import '../styles/terminal-theme.css';
+
+/* Base styles */
+@layer base {
+  :root {
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --font-sans: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  * {
+    @apply border-terminal-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-terminal-bg text-text-primary antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: rgba(0, 255, 65, 0.3);
+    color: #E6EDF3;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-terminal-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terminal-border rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-matrix/50;
+  }
+}
+
+@layer components {
+  /* Terminal window styling */
+  .terminal-window {
+    @apply border border-terminal-border rounded-lg bg-terminal-surface/50 backdrop-blur-sm;
+  }
+
+  /* Section styling */
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Glow text effects */
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  }
+
+  /* Memory card hover */
+  .memory-card {
+    @apply border border-terminal-border rounded bg-terminal-surface/30 
+           hover:border-matrix/50 hover:bg-terminal-surface/50 
+           transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  /* Custom text shadow utilities */
+  .text-shadow-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+}

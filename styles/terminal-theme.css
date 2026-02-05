@@ -1,0 +1,368 @@
+/**
+ * Terminal Noir - Custom CSS Theme
+ * Cyberpunk/Hacker aesthetic for portfolio
+ */
+
+/* ===== Base ===== */
+:root {
+  --terminal-bg: #0D1117;
+  --terminal-surface: #161B22;
+  --terminal-surface-elevated: #21262D;
+  --terminal-border: #30363D;
+  
+  --matrix: #00FF41;
+  --matrix-dim: rgba(0, 255, 65, 0.5);
+  --matrix-dark: rgba(0, 255, 65, 0.2);
+  
+  --cyber-cyan: #00D9FF;
+  --cyber-amber: #FF9F0A;
+  --cyber-red: #FF453A;
+  
+  --text-primary: #E6EDF3;
+  --text-secondary: #7D8590;
+  --text-muted: #484F58;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--terminal-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--terminal-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--matrix-dim);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--terminal-border) var(--terminal-bg);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: rgba(0, 255, 65, 0.3);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: rgba(0, 255, 65, 0.3);
+  color: var(--text-primary);
+}
+
+/* ===== Cursor ===== */
+.cursor-terminal::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--matrix);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ===== Glitch Effect ===== */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-effect:hover {
+  animation: glitch 200ms ease-in-out;
+}
+
+/* ===== Glow Effects ===== */
+.glow-green {
+  text-shadow: 0 0 10px var(--matrix-dim);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.glow-amber {
+  text-shadow: 0 0 10px rgba(255, 159, 10, 0.5);
+}
+
+.box-glow-green {
+  box-shadow: 0 0 20px var(--matrix-dark);
+}
+
+.box-glow-green:hover {
+  box-shadow: 0 0 30px var(--matrix-dim);
+}
+
+/* ===== Scanlines Background ===== */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.03) 2px,
+    rgba(0, 255, 65, 0.03) 4px
+  );
+}
+
+/* ===== Terminal Window ===== */
+.terminal-window {
+  border: 1px solid var(--terminal-border);
+  border-radius: 8px;
+  background: rgba(22, 27, 34, 0.8);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.terminal-header {
+  background: var(--terminal-surface);
+  border-bottom: 1px solid var(--terminal-border);
+  padding: 8px 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* ===== Code Block Styling ===== */
+.code-block {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  background: var(--terminal-surface);
+  border: 1px solid var(--terminal-border);
+  border-radius: 4px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+/* ===== Memory Dump Styling ===== */
+.memory-dump {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.memory-address {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.memory-hex {
+  color: var(--cyber-cyan);
+}
+
+.memory-ascii {
+  color: var(--text-secondary);
+}
+
+/* ===== Assembly Syntax ===== */
+.asm-opcode {
+  color: var(--matrix);
+  font-weight: 600;
+}
+
+.asm-operand {
+  color: var(--text-primary);
+}
+
+.asm-comment {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.asm-label {
+  color: var(--cyber-amber);
+}
+
+/* ===== Register Display ===== */
+.register-name {
+  color: var(--cyber-cyan);
+  font-weight: bold;
+}
+
+.register-value {
+  color: var(--matrix);
+}
+
+/* ===== Button States ===== */
+.btn-terminal {
+  border: 1px solid var(--matrix);
+  color: var(--matrix);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-terminal:hover {
+  background: rgba(0, 255, 65, 0.1);
+  box-shadow: 0 0 20px var(--matrix-dark);
+}
+
+.btn-terminal:active {
+  transform: scale(0.98);
+}
+
+/* ===== Link Styling ===== */
+.link-terminal {
+  color: var(--cyber-cyan);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.link-terminal::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cyber-cyan);
+  transition: width 0.2s ease;
+}
+
+.link-terminal:hover::after {
+  width: 100%;
+}
+
+/* ===== Grid Background ===== */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== Noise Texture ===== */
+.noise-bg {
+  position: relative;
+}
+
+.noise-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* ===== Status Indicators ===== */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.online {
+  background: var(--matrix);
+  box-shadow: 0 0 8px var(--matrix);
+}
+
+.status-dot.busy {
+  background: var(--cyber-amber);
+  box-shadow: 0 0 8px var(--cyber-amber);
+}
+
+.status-dot.offline {
+  background: var(--cyber-red);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--matrix-dark);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--matrix-dim);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .terminal-hide-mobile {
+    display: none;
+  }
+  
+  .memory-dump {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  .scanlines,
+  .grid-bg,
+  .noise-bg::before {
+    display: none !important;
+  }
+  
+  * {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* ===== Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .cursor-terminal::after {
+    animation: none;
+  }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--matrix);
+  outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+  }
+}

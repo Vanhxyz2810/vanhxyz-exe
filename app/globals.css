@@ -1,97 +1,170 @@
+@import "../styles/hero.css";
+@import "../styles/sections.css";
+@import "../styles/shape.css";
+@import "../styles/call.css";
+@import "../styles/palette.css";
+@import "../styles/article.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Import terminal theme */
-@import '../styles/terminal-theme.css';
+:root {
+  color-scheme: dark;
 
-/* Base styles */
+  --bg: #0a0c0f;
+  --panel: #101318;
+  --panel-2: #151920;
+  --line: #1d222a;
+  --line-strong: #2b323d;
+  --text: #e3e6eb;
+  --mute: #8e97a5;
+  --faint: #5a6372;
+
+  /* The one brand colour: actions, and whatever is executing or selected. */
+  --accent: #eebb72;
+
+  /* Every other colour belongs to code, as a disassembler draws it. */
+  --taken: #5aa87c;
+  --not-taken: #d4655c;
+  --jump: #6d94d6;
+  --reg: #a3b8de;
+  --num: #d3a580;
+  --label: #dcc48a;
+  --comment: #788394;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  --header: 3.75rem;
+}
+
 @layer base {
-  :root {
-    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-    --font-sans: 'Inter', 'Space Grotesk', system-ui, sans-serif;
-  }
-
-  * {
-    @apply border-terminal-border;
-  }
-
   html {
-    scroll-behavior: smooth;
+    background: var(--bg);
+    scroll-padding-top: calc(var(--header) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-terminal-bg text-text-primary antialiased;
-    font-family: var(--font-sans);
+    @apply bg-bg font-sans text-text;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
-  /* Selection styling */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
-    background: rgba(0, 255, 65, 0.3);
-    color: #E6EDF3;
+    background: var(--accent);
+    color: var(--bg);
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-terminal-bg;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-terminal-border rounded;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-matrix/50;
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 }
 
 @layer components {
-  /* Terminal window styling */
-  .terminal-window {
-    @apply border border-terminal-border rounded-lg bg-terminal-surface/50 backdrop-blur-sm;
+  .page {
+    @apply mx-auto w-full max-w-page;
+    padding-inline: var(--gutter);
   }
 
-  /* Section styling */
-  .section-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  .mono {
+    @apply font-mono;
+    font-variant-ligatures: none;
   }
 
-  /* Glow text effects */
-  .text-glow-green {
-    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--faint);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 140ms linear;
   }
 
-  .text-glow-cyan {
-    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
-  /* Memory card hover */
-  .memory-card {
-    @apply border border-terminal-border rounded bg-terminal-surface/30 
-           hover:border-matrix/50 hover:bg-terminal-surface/50 
-           transition-all duration-300;
+  .button {
+    @apply inline-flex items-center justify-center text-text;
+    gap: 0.625rem;
+    min-height: 2.125rem;
+    padding: 0 0.8125rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color 140ms linear,
+      background-color 140ms linear;
+  }
+
+  .button:hover {
+    border-color: var(--faint);
+    background: var(--panel-2);
+  }
+
+  .button-main {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .button-main:hover {
+    border-color: #f6cd90;
+    background: #f6cd90;
+  }
+
+  @media (pointer: coarse) {
+    .button {
+      min-height: 2.75rem;
+    }
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-2 z-50 bg-text px-4 py-2 text-bg;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
   }
 }
 
-@layer utilities {
-  /* Animation delays */
-  .animation-delay-100 {
-    animation-delay: 100ms;
+/* Only once loaded, or the browser animates its own scroll restoration. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ready] {
+    scroll-behavior: smooth;
   }
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
+}
 
-  /* Custom text shadow utilities */
-  .text-shadow-glow {
-    text-shadow: 0 0 10px currentColor;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition: none !important;
   }
 }

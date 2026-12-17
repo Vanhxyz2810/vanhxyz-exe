@@ -1,352 +1,78 @@
-# Terminal Noir - Design System
-
-> Design System cho Portfolio phong cách Cyber-Hacker/Security Researcher
-> 
-> Theme: Reverse Engineering | Assembly | Python
-
----
-
-## 🎨 Philosophy
-
-**Terminal Noir** tạo cảm giác như đang làm việc trong một môi trường terminal/debugger chuyên nghiệp. Thiết kế lấy cảm hứng từ:
-- IDA Pro / Ghidra disassembler
-- Terminal hacker trong phim Matrix
-- Debugger tools (x64dbg, OllyDbg)
-- Dark IDE themes (VS Code Dark+)
-
-### Core Principles
-1. **Function over Form** - UI phục vụ việc showcase kỹ năng RE/Security
-2. **Authenticity** - Màu sắc và patterns giống tools thật
-3. **Readability** - Code và text luôn dễ đọc
-4. **Subtle Effects** - Glow, scanlines nhẹ nhàng, không overwhelming
-
----
-
-## 🌈 Color Palette
-
-### Primary Colors
-| Color | Hex | RGB | Usage |
-|-------|-----|-----|-------|
-| **Matrix Green** | `#00FF41` | rgb(0, 255, 65) | Primary accent, success, main highlights |
-| **Cyber Cyan** | `#00D9FF` | rgb(0, 217, 255) | Secondary accent, links, info |
-| **Amber** | `#FF9F0A` | rgb(255, 159, 10) | Warnings, important markers |
-| **Alert Red** | `#FF453A` | rgb(255, 69, 58) | Errors, danger, breakpoints |
-
-### Background Colors
-| Color | Hex | Usage |
-|-------|-----|-------|
-| **BG Primary** | `#0D1117` | Main background |
-| **BG Surface** | `#161B22` | Cards, elevated surfaces |
-| **BG Elevated** | `#21262D` | Hover states, inputs |
-| **Border** | `#30363D` | Dividers, borders |
-
-### Text Colors
-| Color | Hex | Usage |
-|-------|-----|-------|
-| **Text Primary** | `#E6EDF3` | Headings, important text |
-| **Text Secondary** | `#7D8590` | Body text, descriptions |
-| **Text Muted** | `#484F58` | Comments, placeholders |
-
-### Color Usage Patterns
-```
-Success/Active:   Matrix Green (#00FF41)
-Info/Links:       Cyber Cyan (#00D9FF)  
-Warnings:         Amber (#FF9F0A)
-Errors/Danger:    Red (#FF453A)
-
-Background:       Dark layers (#0D1117 → #21262D)
-Borders:          Subtle grays (#30363D)
-```
-
----
-
-## 🔤 Typography
-
-### Font Families
-```css
---font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
---font-sans: 'Inter', 'Space Grotesk', system-ui, sans-serif;
-```
-
-### Type Scale
-
-| Level | Size | Line Height | Weight | Usage |
-|-------|------|-------------|--------|-------|
-| **Hero** | 48px | 56px | 700 | Main headline |
-| **H1** | 36px | 44px | 700 | Page titles |
-| **H2** | 28px | 36px | 600 | Section headers |
-| **H3** | 20px | 28px | 600 | Subsection |
-| **Body** | 16px | 24px | 400 | Paragraphs |
-| **Code** | 14px | 20px | 400 | Code, addresses |
-| **Caption** | 12px | 16px | 400 | Labels, meta |
-
-### Typography Patterns
-- **Headings**: Font mono, weight 600-700
-- **Body**: Font sans, weight 400
-- **Code/Technical**: Font mono, weight 400
-- **Comments**: Font mono, italic, muted color
-
----
-
-## 📐 Spacing System
-
-### Base Unit: 4px
-```
-4px  → xs  → 0.25rem
-8px  → sm  → 0.5rem
-16px → md  → 1rem
-24px → lg  → 1.5rem
-32px → xl  → 2rem
-48px → 2xl → 3rem
-64px → 3xl → 4rem
-```
-
-### Layout Spacing
-- **Section padding**: 64px-96px vertical
-- **Container max-width**: 1280px (7xl)
-- **Card padding**: 16px-24px
-- **Element gap**: 8px-16px
+# Design system
 
----
-
-## 🧩 Components
-
-### 1. TerminalText
-Typing animation cho text.
-
-**Props:**
-- `text`: string - Text to type
-- `speed`: number (50ms) - Typing speed
-- `showCursor`: boolean - Show blinking cursor
-
-**Usage:**
-```tsx
-<TerminalText text="Hello World" speed={50} showCursor />
-```
-
----
-
-### 2. HexDump
-Hiển thị data dạng hex dump.
-
-**Props:**
-- `data`: string - Text to convert
-- `address`: string - Starting address
-- `highlightIndices`: number[] - Bytes to highlight
-
-**Usage:**
-```tsx
-<HexDump data="Hello" address="0x00401000" />
-```
-
----
-
-### 3. AssemblyBlock
-Hiển thị assembly code.
-
-**Props:**
-- `instructions`: AssemblyInstruction[]
-- `showBytes`: boolean
-- `showAddress`: boolean
-
-**Usage:**
-```tsx
-<AssemblyBlock
-  instructions={[
-    { opcode: 'mov', operands: 'rax, rbx', comment: 'Copy value' },
-  ]}
-/>
-```
-
----
-
-### 4. GlowButton
-Button với glow effect.
-
-**Variants:** `green` | `cyan` | `amber` | `red` | `ghost`
-
-**Sizes:** `sm` | `md` | `lg`
-
-**Usage:**
-```tsx
-<GlowButton variant="green" size="md">
-  Click Me
-</GlowButton>
-```
-
----
-
-### 5. MemoryCard
-Project card dạng memory region.
-
-**Props:**
-- `title`: string
-- `description`: string
-- `tags`: string[]
-- `address`: string (e.g., "0x00401000")
-- `type`: 'CTF' | 'Tool' | 'Research' | ...
-
-**Usage:**
-```tsx
-<MemoryCard
-  title="crackme.exe"
-  address="0x00401000"
-  description="RE challenge"
-  tags={["x86", "Ghidra"]}
-  type="CTF"
-/>
-```
-
----
-
-### 6. DebuggerNav
-Navigation bar dạng debugger toolbar.
-
-**Props:**
-- `items`: NavItem[] - Navigation items
-- `brand`: string - Logo text
-
-**Usage:**
-```tsx
-<DebuggerNav
-  brand="portfolio.exe"
-  items={[
-    { label: "About", href: "#about", shortcut: "F1" },
-  ]}
-/>
-```
-
----
-
-### 7. RegisterDisplay
-Hiển thị skills dạng CPU registers.
-
-**Props:**
-- `registers`: Register[] - Các register/skill
-- `showDescriptions`: boolean
-
-**Usage:**
-```tsx
-<RegisterDisplay
-  registers={[
-    { name: "EAX", skill: "x86 Assembly", level: 75 },
-  ]}
-/>
-```
-
----
-
-### 8. Scanlines
-CRT scanline overlay.
-
-**Props:**
-- `opacity`: number
-- `enableMovingScan`: boolean
-- `enableStaticScan`: boolean
-- `enableVignette`: boolean
-
-**Usage:**
-```tsx
-<Scanlines opacity={0.15} enableMovingScan enableVignette />
-```
-
----
-
-## ✨ Effects & Animations
-
-### Glow Effects
-```css
-/* Text glow */
-.text-glow {
-  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
-}
-
-/* Box glow */
-.box-glow-green {
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
-}
-```
-
-### Animations
-| Name | Duration | Usage |
-|------|----------|-------|
-| `blink` | 1s | Cursor |
-| `glow-pulse` | 2s | Active states |
-| `glitch` | 200ms | Hover effects |
-| `scan` | 8s | Moving scanline |
-
-### CSS Custom Properties
-```css
---terminal-bg: #0D1117;
---terminal-surface: #161B22;
---terminal-border: #30363D;
---matrix: #00FF41;
---cyber-cyan: #00D9FF;
---cyber-amber: #FF9F0A;
-```
-
----
-
-## 📱 Responsive Breakpoints
-
-| Breakpoint | Width | Usage |
-|------------|-------|-------|
-| `sm` | 640px | Mobile landscape |
-| `md` | 768px | Tablet |
-| `lg` | 1024px | Desktop |
-| `xl` | 1280px | Large desktop |
-| `2xl` | 1536px | Extra large |
-
-### Mobile Adaptations
-- Hide scanlines trên mobile (performance)
-- Stack grid layouts
-- Reduce animation complexity
-- Touch-friendly tap targets (min 44px)
-
----
-
-## ♿ Accessibility
-
-### Color Contrast
-- Text primary: 7:1 (passes AAA)
-- Text secondary: 4.5:1 (passes AA)
-
-### Reduced Motion
-```css
-@media (prefers-reduced-motion: reduce) {
-  /* Disable animations */
-}
-```
-
-### Focus States
-- Visible focus ring: 2px solid matrix green
-- Focus offset: 2px
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 15 + React 19
-- **Styling**: Tailwind CSS
-- **Typography**: JetBrains Mono, Inter
-- **Animation**: Framer Motion, CSS animations
-- **Icons**: Lucide React
-
----
-
-## 📋 Checklist
-
-Before deploying:
-
-- [ ] All components render correctly
-- [ ] Animations smooth 60fps
-- [ ] Responsive trên mobile
-- [ ] Color contrast đạt chuẩn
-- [ ] Reduced motion supported
-- [ ] Focus states visible
-- [ ] No console errors
-- [ ] Build thành công
-
----
-
-*Design System created by Agent 1 for Terminal Noir Portfolio*
+IDA Pro, Linear và GitHub Dark: nền graphite, gần như đơn sắc, một màu amber để nhận diện. Dựa trên concept trong `design-review/`.
+
+## Nguyên tắc
+
+1. **Không có gì giả.** Khung ở hero là một chương trình chạy được. Địa chỉ, toán hạng, kích thước đều lấy từ `lib/elf.ts`, không gõ tay vào component. Mũi tên ↗ chỉ hiện khi link mở được.
+2. **Amber là màu nhận diện,** dành cho hành động chính và thứ đang được chọn hoặc đang chạy. Không dùng để trang trí.
+3. **Các màu khác thuộc về code:** dây nối và cú pháp.
+4. **Mono chỉ dành cho code và byte.** Còn lại dùng Geist.
+5. **Chỉ một khung.** Cửa sổ disassembler là khối duy nhất có viền bao. Các phần khác tách nhau bằng khoảng trắng và đường kẻ 1px, không card, không badge, không thanh phần trăm.
+
+Tránh: matrix rain, glitch, neon xanh lá, hình hacker mặc hoodie, chữ tự gõ bắt người xem chờ.
+
+## Màu
+
+| Token | Giá trị | Dùng cho |
+| --- | --- | --- |
+| `--bg` | `#0A0C0F` | Nền trang |
+| `--panel`, `--panel-2` | `#101318`, `#151920` | Thanh của khung, khối lệnh |
+| `--line`, `--line-strong` | `#1D222A`, `#2B323D` | Đường kẻ, viền, dây chưa chạy |
+| `--text`, `--mute` | `#E3E6EB`, `#8E97A5` | Chữ chính, chữ phụ |
+| `--faint` | `#5A6372` | Byte chưa giải mã, offset. Không dùng cho nội dung cần đọc |
+| `--accent` | `#EEBB72` | Nút chính, mục đang xem, lệnh đang chạy, mũi tên |
+| `--taken` | `#5AA87C` | Nhánh nhảy (quy ước của IDA) |
+| `--not-taken` | `#D4655C` | Nhánh không nhảy |
+| `--jump` | `#6D94D6` | Nhảy không điều kiện, dây project, timeline |
+
+## Khung disassembler
+
+- Ba chế độ xem cùng một chương trình: Graph, Assembly, Hex. Graph luôn quyết định chiều cao nên đổi chế độ không làm trang nhảy.
+- Khối `setup`, `print`, `exit` gập sẵn, bấm vào để mở. Dây tự vẽ lại theo vị trí khối.
+- Trên điện thoại chỉ hiện khối đầu và nút "Explore control flow", để Projects lên gần đầu trang.
+- Các component khác điều khiển chương trình qua `sendToProgram` trong `components/hero/command.ts`.
+
+## Tên ở hero
+
+- Các byte của `vanhxyz.elf` nằm sẵn trong nét chữ. Một thấu kính nhỏ đi theo con trỏ và để lộ chúng, tâm thấu kính màu amber. Rời chuột thì byte mờ dần. Trên điện thoại, chạm vào tên để mở thấu kính trong chốc lát.
+- Chữ đang được trỏ làm sáng byte của chính nó trong bảng bộ nhớ bên dưới (`V` là `56`).
+- Khi vòng lặp giải mã chạy, thấu kính quét ngang tên một lượt. Chạy dưới debugger thì không có gì được giải mã, nên không quét.
+- Thẻ `h1` chỉ chứa tên. Các lớp byte lấy chữ từ thuộc tính `data-name`, không thêm văn bản vào trang.
+
+## Every file has a shape
+
+- Ba cách nhìn cùng một file thật: nén lại, phần mã máy, phần chuỗi ký tự. Mỗi điểm là ba byte liên tiếp. Điểm cộng sáng, nên chỗ nào sáng là bộ ba byte đó lặp lại nhiều.
+- Cuộn qua đoạn văn nào thì đám mây chuyển sang hình của đoạn đó. Kéo để xoay.
+- Số "bits per byte" là entropy tính lúc lấy mẫu, không gõ tay.
+- Không có WebGL thì chỉ còn phần chữ, vẫn đọc được đủ ý.
+
+## Every call leaves a frame
+
+- Một chương trình thật thứ hai, `call.elf`: `_start` gọi `decode` để giải mã chữ cái đầu của tên, rồi thoát với mã là chữ đó. Trên Linux, `./call.elf; echo $?` in ra đúng con số trang nêu.
+- Cửa sổ có ba khung như debugger: lệnh, thanh ghi, stack. Vạch amber là lệnh vừa chạy, mũi tên là lệnh kế tiếp. Giá trị vừa đổi có màu amber. Dòng mà return address trỏ về được đánh dấu xanh khi địa chỉ đó còn trên stack.
+- Mọi trạng thái hiển thị đều do `lib/call.ts` chạy chương trình mà ra, không gõ tay. Địa chỉ stack ghi theo độ lệch so với `rsp` lúc bắt đầu, vì địa chỉ thật đổi mỗi lần chạy.
+- Chương trình tự chạy một lượt khi cuộn tới, sau đó chờ bấm Back, Step, Run hoặc phím mũi tên.
+- Trên điện thoại khung lệnh cao 8 dòng và tự cuộn theo lệnh đang chạy, để cả cửa sổ vừa một màn hình.
+
+## Skills
+
+- Phía trên danh sách kỹ năng có một dải logic analyzer. Trỏ vào kỹ năng nào thì tên của nó chạy qua dây dưới dạng tín hiệu UART (8 bit dữ liệu, không parity, 1 stop bit, bit thấp đi trước), và hàng ô phía trên giải mã lại thành từng ký tự.
+- Sóng được tính từ mã ASCII của từng chữ, nên đọc ngược lại bằng tay ra đúng tên. Không có mức tín hiệu nào vẽ cho đẹp.
+- Trong lúc giải mã, tiêu đề của kỹ năng đó sáng lên từng chữ theo cùng nhịp: chữ đã đọc, chữ đang tới (amber), chữ chưa tới (mờ).
+- Màn hình rộng: kỹ năng đầu tiên tự chạy một lần khi cuộn tới. Điện thoại: dải nằm dính dưới header và đi theo kỹ năng đang đọc.
+
+## Tools
+
+- Cuộn tới lưới công cụ chính thì một lớp bụi amber tụ lại thành hình từng icon, rồi icon thật thay vào. Cuộn ngược lên thì bụi tản ra lại.
+- Rê chuột (hoặc chạm) vào một công cụ: icon của nó tan thành điểm rồi ráp lại. Việc làm sáng các chỗ nhắc tới công cụ đó vẫn như cũ.
+- Hình các điểm được đọc từ chính sprite icon lúc chạy, nên đổi icon trong dữ liệu là hiệu ứng đổi theo.
+- Không có WebGL, sprite không tải được, hoặc người xem bật giảm chuyển động: icon hiện sẵn như bình thường.
+
+## Chuyển động
+
+- **Hero:** chương trình tự chạy một lần lúc tải trang. "Run under a debugger" cho thấy nhánh còn lại.
+- **Projects:** dây nối project với công cụ sáng lên ở hàng đang đọc và hàng đang được rê chuột.
+- **Timeline:** dây chạy xuống theo tiến độ cuộn.
+- **Công cụ và thanh ghi:** rê vào một cái thì mọi chỗ nhắc tới nó sáng lên.
+- **Giảm chuyển động:** hero hiện ngay trạng thái đã chạy xong, thấu kính hiện và tắt tức thì, đám mây không tự xoay và nhảy thẳng sang hình mới, `call.elf` không tự chạy, dải tín hiệu hiện ngay sóng đã vẽ xong và bụi công cụ không xuất hiện. Các thay đổi khác diễn ra tức thì.

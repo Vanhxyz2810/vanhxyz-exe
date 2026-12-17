@@ -1,361 +1,387 @@
-// ============================================
-// Portfolio Data - Vanhxyz
-// Theme: Assembly, Reverse Engineering, Python
-// Author: Vanhxyz
-// ============================================
+/**
+ * All content on the site lives here. Change a project or the role line and the
+ * hero program is reassembled from it at build time (see lib/elf.ts), so keep
+ * `profile.name`, `profile.role`, `profile.email` and project slugs plain ASCII.
+ */
 
-// ----- Types -----
+import type { IconName } from "@/lib/icons.generated";
+
+// ----- Profile --------------------------------------------------------------
+
+export const profile = {
+  name: "Vanhxyz",
+  /** Printed by the hero program, so it stays on one line. */
+  role: "Reverse Engineer & Security Researcher",
+  statement: "I analyze malware, reverse engineer firmware and play CTFs.",
+  email: "vanhxyz@proton.me",
+};
+
+// ----- Navigation -----------------------------------------------------------
+
+export interface NavItem {
+  id: string;
+  label: string;
+}
+
+export const navItems: NavItem[] = [
+  { id: "projects", label: "Projects" },
+  { id: "writeups", label: "Write-ups" },
+  { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+
+// ----- Projects -------------------------------------------------------------
 
 export interface Project {
   id: string;
-  name: string;        // → MemoryCard.title
-  address: string;     // → MemoryCard.address  
-  description: string; // → MemoryCard.description
-  tags: string[];      // → MemoryCard.tags
-  type: "CTF" | "Tool" | "Research" | "Malware";
-  techStack: string[];
-  githubUrl?: string;
-  difficulty: "Easy" | "Medium" | "Hard" | "Insane";
+  /** Repository name. It is the link text and is compiled into the hero program. */
+  slug: string;
+  /** Public repository. Leave it out until the link works for a visitor. */
+  url?: string;
+  kind: "Tool" | "Research" | "Malware analysis";
   year: number;
-}
-
-export interface SkillRegister {
-  name: string;        // EAX, EBX, ECX, EDX...
-  skill: string;       // → RegisterDisplay
-  level: number;       // 0-100
-  category: string;
   description: string;
+  /** Names match `tools` below where the tool is listed there. */
+  stack: string[];
 }
-
-export interface TimelineEvent {
-  address: string;
-  year: string;
-  title: string;
-  description: string;
-  category: "Education" | "Work" | "Achievement" | "Research";
-}
-
-export interface NavItem {
-  key: string;
-  label: string;
-  shortcut: string;
-  href: string;
-}
-
-// ----- Navigation Data -----
-
-export const navItems: NavItem[] = [
-  { key: "F1", label: "Hero", shortcut: "F1", href: "#hero" },
-  { key: "F2", label: "About", shortcut: "F2", href: "#about" },
-  { key: "F3", label: "Projects", shortcut: "F3", href: "#projects" },
-  { key: "F4", label: "Skills", shortcut: "F4", href: "#skills" },
-  { key: "F5", label: "Contact", shortcut: "F5", href: "#contact" },
-];
-
-// ----- Skills Data (CPU Registers Style) -----
-
-export const skills: SkillRegister[] = [
-  {
-    name: "EAX",
-    skill: "x86/x64 Assembly",
-    level: 85,
-    category: "Assembly",
-    description: "IDA Pro, Ghidra, x86_64 instructions, calling conventions, shellcoding"
-  },
-  {
-    name: "EBX",
-    skill: "Python",
-    level: 90,
-    category: "Languages",
-    description: "Automation, scripting, pwntools, angr, z3-solver, exploit development"
-  },
-  {
-    name: "ECX",
-    skill: "Reverse Engineering",
-    level: 82,
-    category: "Core",
-    description: "Static/dynamic analysis, unpacking, deobfuscation, malware analysis"
-  },
-  {
-    name: "EDX",
-    skill: "Binary Exploitation",
-    level: 78,
-    category: "Security",
-    description: "ROP chains, heap exploits, buffer overflow, ret2libc, format string"
-  },
-  {
-    name: "ESI",
-    skill: "C/C++",
-    level: 70,
-    category: "Languages",
-    description: "Low-level programming, WinAPI, Linux internals, driver development"
-  },
-  {
-    name: "EDI",
-    skill: "Malware Analysis",
-    level: 75,
-    category: "Security",
-    description: "PE structure, API hooking, sandbox evasion, persistence mechanisms"
-  },
-  {
-    name: "ESP",
-    skill: "Debuggers",
-    level: 88,
-    category: "Tools",
-    description: "GDB, x64dbg, OllyDbg, WinDbg, LLDB - both user & kernel mode"
-  },
-  {
-    name: "EBP",
-    skill: "Cryptography",
-    level: 65,
-    category: "Security",
-    description: "AES/RSA, hash cracking, custom crypto algorithms, protocol analysis"
-  },
-];
-
-// ----- Projects Data -----
 
 export const projects: Project[] = [
   {
     id: "crackme-solver",
-    name: "crackme_solver.exe",
-    address: "0x00401000",
-    description: "Automated crackme solver using symbolic execution. Defeats multiple protection layers including VM-based obfuscation and anti-debugging techniques.",
-    tags: ["CTF", "Symbolic", "angr", "Automation"],
-    type: "Tool",
-    techStack: ["Python", "angr", "Z3", "IDA Pro"],
-    githubUrl: "https://github.com/vanhxyz/crackme-solver",
-    difficulty: "Hard",
-    year: 2024
+    slug: "crackme-solver",
+    kind: "Tool",
+    year: 2024,
+    description:
+      "Solves crackmes automatically with symbolic execution. Gets through layered protections, including VM-based obfuscation and anti-debugging checks.",
+    stack: ["Python", "angr", "Z3", "IDA Pro"],
   },
   {
     id: "pe-unpacker",
-    name: "pe_unpacker.py",
-    address: "0x00402000",
-    description: "Universal PE unpacker supporting UPX, ASProtect, Themida. Uses memory forensic techniques and reconstructs original PE from memory dump.",
-    tags: ["Tool", "PE", "Unpacking", "Windows"],
-    type: "Tool",
-    techStack: ["Python", "pefile", "yara", "frida"],
-    githubUrl: "https://github.com/vanhxyz/pe-unpacker",
-    difficulty: "Hard",
-    year: 2024
-  },
-  {
-    id: "protocol-re",
-    name: "protocol_re.dll",
-    address: "0x00403000",
-    description: "Reverse engineered proprietary game protocol. Documented 40+ packet types and built compatible proxy for traffic analysis.",
-    tags: ["Research", "Network", "Protocol", "Game"],
-    type: "Research",
-    techStack: ["Wireshark", "IDA Pro", "C++", "WinSock"],
-    githubUrl: "https://github.com/vanhxyz/protocol-re",
-    difficulty: "Medium",
-    year: 2023
-  },
-  {
-    id: "stealer-re",
-    name: "stealer_analysis.bin",
-    address: "0x00404000",
-    description: "Deep analysis of info-stealer malware family. Extracted C2 servers, IOCs, and decryption routines. Published technical writeup.",
-    tags: ["Malware", "Stealer", "IOC", "Report"],
-    type: "Malware",
-    techStack: ["Ghidra", "x64dbg", "Python", "YARA"],
-    githubUrl: "https://github.com/vanhxyz/stealer-re",
-    difficulty: "Hard",
-    year: 2023
-  },
-  {
-    id: "arm-iot",
-    name: "arm_firmware.bin",
-    address: "0x00405000",
-    description: "IoT firmware RE for ARM Cortex-M4. Identified hardcoded credentials and buffer overflow vulnerabilities in UART handler.",
-    tags: ["Research", "ARM", "IoT", "Firmware"],
-    type: "Research",
-    techStack: ["Ghidra", "QEMU", "ARM-GDB", "Binwalk"],
-    githubUrl: "https://github.com/vanhxyz/arm-iot-re",
-    difficulty: "Medium",
-    year: 2023
+    slug: "pe-unpacker",
+    kind: "Tool",
+    year: 2024,
+    description:
+      "Unpacks Windows PE files protected with UPX, ASProtect or Themida, then rebuilds the original executable from a memory dump.",
+    stack: ["Python", "pefile", "YARA", "Frida"],
   },
   {
     id: "ctf-writeups",
-    name: "ctf_writeups.md",
-    address: "0x00406000",
-    description: "Collection of CTF writeups focusing on reverse engineering and binary exploitation challenges from various competitions.",
-    tags: ["CTF", "Writeup", "Education", "RE"],
-    type: "Research",
-    techStack: ["Markdown", "Python", "Assembly"],
-    githubUrl: "https://github.com/vanhxyz/ctf-writeups",
-    difficulty: "Medium",
-    year: 2024
+    slug: "ctf-writeups",
+    kind: "Research",
+    year: 2024,
+    description:
+      "Write-ups of reverse engineering and binary exploitation challenges from CTF competitions.",
+    stack: ["Markdown", "Python", "Assembly"],
+  },
+  {
+    id: "protocol-re",
+    slug: "protocol-re",
+    kind: "Research",
+    year: 2023,
+    description:
+      "A proprietary game protocol, reverse engineered. Documents more than 40 packet types and includes a compatible proxy for traffic analysis.",
+    stack: ["Wireshark", "IDA Pro", "C++", "WinSock"],
+  },
+  {
+    id: "stealer-re",
+    slug: "stealer-re",
+    kind: "Malware analysis",
+    year: 2023,
+    description:
+      "Analysis of an info-stealer malware family. C2 servers, indicators of compromise and decryption routines extracted, with a technical write-up.",
+    stack: ["Ghidra", "x64dbg", "Python", "YARA"],
+  },
+  {
+    id: "arm-iot",
+    slug: "arm-iot-re",
+    kind: "Research",
+    year: 2023,
+    description:
+      "Firmware reverse engineering for an ARM Cortex-M4 IoT device. Found hardcoded credentials and buffer overflows in the UART handler.",
+    stack: ["Ghidra", "QEMU", "GDB", "Binwalk"],
   },
 ];
 
-// ----- Timeline / Journey Data -----
+// ----- Write-ups -------------------------------------------------------------
+
+export interface Writeup {
+  slug: string;
+  title: string;
+  summary: string;
+  /** ISO date. */
+  date: string;
+  kind: string;
+}
+
+/** Newest first. Each one is a page at app/writeups/<slug>/page.tsx. */
+export const writeups: Writeup[] = [
+  {
+    slug: "anti-debug-elf",
+    title: "A tiny ELF that refuses to be debugged",
+    summary:
+      "The program on the front page, taken apart: how it spots a debugger with one system call, two ways past that check, and how to read its text without running it.",
+    date: "2026-12-17",
+    kind: "Reverse engineering",
+  },
+];
+
+// ----- Skills ---------------------------------------------------------------
+
+export interface Skill {
+  name: string;
+  detail: string;
+}
+
+/** The first three are what the work is about. They are set larger. */
+export const skills: Skill[] = [
+  {
+    name: "Reverse engineering",
+    detail: "Static and dynamic analysis, unpacking and deobfuscation, in IDA Pro, Ghidra and x64dbg.",
+  },
+  {
+    name: "Malware analysis",
+    detail: "PE structure, API hooking, sandbox evasion, persistence mechanisms.",
+  },
+  {
+    name: "x86/x64 assembly",
+    detail: "Calling conventions, shellcode, and reading x86_64 without a decompiler.",
+  },
+  {
+    name: "Binary exploitation",
+    detail: "ROP chains, heap exploits, buffer overflows, ret2libc, format strings.",
+  },
+  {
+    name: "Debuggers",
+    detail: "GDB, x64dbg, OllyDbg, WinDbg and LLDB, in user mode and kernel mode.",
+  },
+  {
+    name: "Python",
+    detail: "Automation, scripting and exploit development with pwntools, angr and z3-solver.",
+  },
+  {
+    name: "C and C++",
+    detail: "Low-level programming, WinAPI, Linux internals, driver development.",
+  },
+  {
+    name: "Cryptography",
+    detail: "AES and RSA, hash cracking, custom algorithms, protocol analysis.",
+  },
+];
+
+// ----- Tools ----------------------------------------------------------------
+
+export interface Tool {
+  name: string;
+  /** Omit when there is no faithful icon; the name is shown on its own. */
+  icon?: IconName;
+}
+
+export interface ToolGroup {
+  title: string;
+  /** Folded away behind "More tools". */
+  secondary?: boolean;
+  tools: Tool[];
+}
+
+/** The first group is shown large. */
+export const toolGroups: ToolGroup[] = [
+  {
+    title: "Reversing",
+    tools: [
+      { name: "IDA Pro", icon: "ida" },
+      { name: "Ghidra", icon: "ghidra" },
+      { name: "x64dbg", icon: "x64dbg" },
+      { name: "GDB", icon: "gdb" },
+      { name: "WinDbg", icon: "windbg" },
+      { name: "OllyDbg", icon: "ollydbg" },
+      { name: "angr", icon: "angr" },
+      { name: "pwntools", icon: "pwntools" },
+      { name: "Frida", icon: "frida" },
+      { name: "YARA", icon: "yara" },
+      { name: "Wireshark", icon: "wireshark" },
+      { name: "QEMU", icon: "qemu" },
+    ],
+  },
+  {
+    title: "Languages",
+    tools: [
+      { name: "Assembly", icon: "assembly" },
+      { name: "Python", icon: "python" },
+      { name: "C", icon: "c" },
+      { name: "C++", icon: "cpp" },
+      { name: "C#", icon: "csharp" },
+      { name: "Rust", icon: "rust" },
+      { name: "Go", icon: "go" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+    ],
+  },
+  {
+    title: "Backend",
+    tools: [
+      { name: "Node.js", icon: "nodejs" },
+      { name: "NestJS", icon: "nestjs" },
+      { name: "Django", icon: "django" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "GraphQL", icon: "graphql" },
+    ],
+  },
+  {
+    title: "Data",
+    tools: [
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "Redis", icon: "redis" },
+      { name: "SQLite", icon: "sqlite" },
+      { name: "Firebase", icon: "firebase" },
+    ],
+  },
+  {
+    title: "Frontend",
+    secondary: true,
+    tools: [
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "Vue", icon: "vue" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+    ],
+  },
+  {
+    title: "Infrastructure",
+    tools: [
+      { name: "Docker", icon: "docker" },
+      { name: "Nginx", icon: "nginx" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Bash", icon: "bash" },
+      { name: "Linux", icon: "linux" },
+      { name: "Vercel", icon: "vercel" },
+    ],
+  },
+  {
+    title: "Machine learning",
+    secondary: true,
+    tools: [
+      { name: "PyTorch", icon: "pytorch" },
+      { name: "TensorFlow", icon: "tensorflow" },
+      { name: "OpenCV", icon: "opencv" },
+      { name: "NumPy", icon: "numpy" },
+      { name: "pandas", icon: "pandas" },
+      { name: "Jupyter", icon: "jupyter" },
+    ],
+  },
+];
+
+// ----- About ----------------------------------------------------------------
+
+export const about = {
+  story: [
+    "It started with one question: how does this work? Python scripts came first, then assembly, then user-mode debuggers, then kernel exploits.",
+    "I like knowing a program well enough that breaking it becomes optional. Away from IDA Pro I play CTFs, write technical posts and mentor people who are new to security.",
+  ],
+  learning: [
+    "Windows kernel exploitation",
+    "Advanced malware techniques",
+    "Automated fuzzing and analysis",
+  ],
+  stats: [
+    { label: "CTFs played", value: "30+" },
+    { label: "binaries analyzed", value: "500+" },
+    { label: "tools built", value: "15+" },
+    { label: "bugs found", value: "50+" },
+  ],
+};
+
+export interface TimelineEvent {
+  year: number;
+  title: string;
+  description: string;
+}
 
 export const timeline: TimelineEvent[] = [
   {
-    address: "0x401000",
-    year: "2018",
-    title: "First Code",
-    description: "Started programming journey with Python. Fell in love with automation and scripting.",
-    category: "Education"
+    year: 2018,
+    title: "First code",
+    description: "Started programming with Python. Fell for automation and scripting.",
   },
   {
-    address: "0x402000",
-    year: "2019",
-    title: "Assembly Discovery",
-    description: "First encounter with x86 assembly. Realized the beauty of low-level programming.",
-    category: "Education"
+    year: 2019,
+    title: "Assembly",
+    description: "First encounter with x86 assembly. Low-level programming turned out to be beautiful.",
   },
   {
-    address: "0x403000",
-    year: "2020",
+    year: 2020,
     title: "First CTF",
-    description: "Participated in first CTF competition. Got hooked on reverse engineering challenges.",
-    category: "Achievement"
+    description: "Played a first CTF and got hooked on the reverse engineering challenges.",
   },
   {
-    address: "0x404000",
-    year: "2021",
-    title: "Malware Analysis",
-    description: "Started analyzing real-world malware samples. Learned PE structure and Windows internals.",
-    category: "Work"
+    year: 2021,
+    title: "Malware analysis",
+    description: "Started analyzing real-world samples. Learned PE structure and Windows internals.",
   },
   {
-    address: "0x405000",
-    year: "2022",
-    title: "Bug Bounty",
-    description: "Found first valid bug through reverse engineering. Reward: $2,500.",
-    category: "Achievement"
+    year: 2022,
+    title: "Bug bounty",
+    description: "Found a first valid bug through reverse engineering. Reward: $2,500.",
   },
   {
-    address: "0x406000",
-    year: "2023",
-    title: "Open Source",
-    description: "Started publishing RE tools and CTF writeups on GitHub. Building community.",
-    category: "Achievement"
+    year: 2023,
+    title: "Open source",
+    description: "Started publishing RE tools and CTF write-ups on GitHub.",
   },
   {
-    address: "0x407000",
-    year: "2024",
-    title: "Continuous Learning",
-    description: "Diving deeper into kernel exploitation and advanced persistent threats.",
-    category: "Education"
+    year: 2024,
+    title: "Kernel exploitation",
+    description: "Going deeper into kernel exploitation and advanced persistent threats.",
   },
 ];
 
-// ----- Hero Content -----
+// ----- Contact --------------------------------------------------------------
 
-export const heroContent = {
-  headline: "> Initializing Vanhxyz profile...",
-  subheadline: "Reverse Engineering × Backend Development",
-  description: "Security researcher by curiosity, reverse engineer by passion. I dissect binaries to understand how things work under the hood.",
-  ctaPrimary: {
-    label: "Explore Projects",
-    href: "#projects",
-    variant: "green" as const
-  },
-  ctaSecondary: {
-    label: "Get in Touch",
-    href: "#contact",
-    variant: "cyan" as const
-  },
-  typingSpeed: 50,
-};
+export interface Social {
+  platform: string;
+  handle: string;
+  /** Leave it out if there is no public profile page to open. */
+  url?: string;
+  icon?: IconName;
+}
 
-// ----- About Content -----
-
-export const aboutContent = {
-  headline: "> whoami",
-  bio: {
-    name: "Vanhxyz",
-    handle: "@vanhxyz",
-    role: "Reverse Engineer & Security Researcher",
-    location: "0x7FFE0000 (The Stack)",
-    philosophy: "Curiosity-driven security researcher with a passion for low-level analysis",
-  },
-  story: [
-    "My journey started with a simple question: 'How does this work?'",
-    "",
-    "From Python scripts to assembly code, from user-mode debuggers to kernel exploits - every binary tells a story. My job is to read between the bytes.",
-    "",
-    "I believe in the hacker mindset: not breaking things, but understanding them deeply enough that breaking becomes optional.",
-    "",
-    "When I'm not staring at IDA Pro, you'll find me participating in CTFs, writing technical blogs, or mentoring newcomers in the security community."
-  ],
-  interests: [
-    "Low-level system analysis",
-    "Malware reverse engineering", 
-    "Binary exploitation",
-    "Automated vulnerability discovery",
-    "Teaching & mentoring"
-  ],
-  assemblyBio: [
-    { address: "0x00401000", opcode: "push", operands: "ebp", comment: "Save base pointer" },
-    { address: "0x00401001", opcode: "mov", operands: "ebp, esp", comment: "Setup stack frame" },
-    { address: "0x00401003", opcode: "sub", operands: "esp, 0x414", comment: "Allocate local vars" },
-    { address: "0x00401009", opcode: "mov", operands: "eax, [curiosity]", comment: "Load curiosity" },
-    { address: "0x0040100E", opcode: "xor", operands: "ebx, ebx", comment: "Clear doubts" },
-    { address: "0x00401010", opcode: "inc", operands: "skill_level", comment: "Daily improvement" },
-    { address: "0x00401015", opcode: "call", operands: "_analyze_binary", comment: "RE tasks" },
-    { address: "0x0040101A", opcode: "jmp", operands: "_infinite_loop", comment: "while(1) learn()" },
-    { address: "0x0040101F", opcode: "leave", operands: "", comment: "Cleanup" },
-    { address: "0x00401020", opcode: "ret", operands: "0x0", comment: "Return to OS" },
-  ],
-  stats: [
-    { label: "CTFs Played", value: "30+" },
-    { label: "Binaries Analyzed", value: "500+" },
-    { label: "Tools Built", value: "15+" },
-    { label: "Bugs Found", value: "50+" },
-  ],
-};
-
-// ----- Contact Content -----
-
-export const contactContent = {
-  headline: "> establish_connection()",
-  description: "Always interested in discussing reverse engineering, security research, or potential collaborations. Let's decode something together.",
-  email: "vanhxyz@proton.me",
-  availability: "Open to CTF teams, research collaborations, and interesting projects",
+export const contact = {
+  intro:
+    "Open to CTF teams, research collaborations and interesting projects. Happy to talk reverse engineering or security research.",
+  /** Each one opens the visitor's mail app with the subject filled in. */
+  subjects: ["CTF team", "Research collaboration", "Project"],
   socials: [
-    { 
-      platform: "GitHub", 
-      handle: "@vanhxyz2810", 
+    {
+      platform: "GitHub",
+      handle: "@vanhxyz2810",
       url: "https://github.com/vanhxyz2810",
-      iconUrl: "https://nedsifox.nedsion.xyz/static/images/github.svg"
+      icon: "github",
     },
-    { 
-      platform: "Telegram", 
-      handle: "@Vanhxyz", 
-      url: "https://t.me/Vanhxyz",
-      iconUrl: "https://www.svgrepo.com/show/354443/telegram.svg"
+    {
+      platform: "Telegram",
+      handle: "@Vanhxyz",
+      url: "https://t.me/deptrais1hp",
+      icon: "telegram",
     },
-    { 
-      platform: "CTFtime", 
-      handle: "Vanhxyz", 
-      url: "https://ctftime.org/user/vanhxyz",
-      iconUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF6B6B'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E"
+    {
+      platform: "CTFtime",
+      handle: "Vanhxyz",
+      icon: "ctftime",
     },
-    { 
-      platform: "Hack The Box", 
-      handle: "vanhxyz", 
+    {
+      platform: "Hack The Box",
+      handle: "vanhxyz",
       url: "https://app.hackthebox.com/users/vanhxyz",
-      iconUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239FEF00'%3E%3Cpath d='M12 2L2 12l10 10 10-10L12 2zm0 3.5L18.5 12 12 18.5 5.5 12 12 5.5z'/%3E%3C/svg%3E"
+      icon: "hackthebox",
     },
-  ],
-  formFields: [
-    { name: "name", label: "Handle/Name", type: "text", placeholder: "0x41414141..." },
-    { name: "email", label: "Email", type: "email", placeholder: "hacker@example.com" },
-    { name: "subject", label: "Subject", type: "text", placeholder: "RE: Binary Analysis" },
-    { name: "message", label: "Message", type: "textarea", placeholder: "Enter your payload..." },
-  ],
+  ] satisfies Social[] as Social[],
 };
 
-// ----- Footer Content -----
-
-export const footerContent = {
-  copyright: "© 2026 Vanhxyz. All rights reserved.",
-  buildInfo: "Built with 💖 by Vanhxyz",
-  quote: "The quieter you become, the more you are able to hear.",
-  hexSignature: "56 61 6E 68 78 79 7A", // "Vanhxyz"
+/** Icon for a tool name, wherever it is mentioned. */
+export const toolIcon = (name: string): IconName | undefined => {
+  if (name === "Markdown") return "markdown";
+  return toolGroups.flatMap((group) => group.tools).find((tool) => tool.name === name)?.icon;
 };

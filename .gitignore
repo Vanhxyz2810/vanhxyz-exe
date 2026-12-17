@@ -49,4 +49,8 @@ coverage
 *.tmp
 .cache
 
+# Deploy files
+*.tar.gz
+portfolio-backups/
+
 .agent/

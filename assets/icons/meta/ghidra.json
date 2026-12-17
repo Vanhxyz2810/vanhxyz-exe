@@ -1,0 +1,8 @@
+{
+  "slug": "ghidra",
+  "title": "Ghidra",
+  "hex": "E1251B",
+  "source": "https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Framework/Gui/src/main/resources/images/GhidraIcon256.png",
+  "license": "Apache-2.0 (Ghidra, National Security Agency); traced and simplified to one colour",
+  "method": "traced"
+}

@@ -1,0 +1,138 @@
+/* ---- The shape of a file --------------------------------------------------- */
+
+.shape-intro {
+  max-width: 56ch;
+  margin-top: 1.25rem;
+  color: var(--mute);
+  font-size: 1.125rem;
+}
+
+.shape-intro .mono {
+  color: var(--text);
+  font-size: 0.9375em;
+}
+
+/* The cube stays put while the three views are read past it. */
+.shape-stage {
+  position: sticky;
+  top: var(--header);
+  z-index: 1;
+  margin-top: 1.5rem;
+  padding-block: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.shape-stage canvas {
+  display: block;
+  width: 100%;
+  height: min(44svh, 22rem);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.shape-stage canvas:active {
+  cursor: grabbing;
+}
+
+.shape-note {
+  margin-top: 0.5rem;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+
+/* The credit moves to its own line whole, never split inside the licence name. */
+.shape-note span {
+  display: inline-block;
+}
+
+.shape-views li {
+  display: grid;
+  align-content: center;
+  min-height: 40svh;
+  padding-block: 1.5rem;
+  color: var(--faint);
+  transition: color 260ms linear;
+}
+
+.shape-views h3 {
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.shape-bits {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.shape-views p:last-child {
+  max-width: 44ch;
+  margin-top: 0.875rem;
+}
+
+.shape-views [data-here] {
+  color: var(--mute);
+}
+
+.shape-views [data-here] h3 {
+  color: var(--text);
+}
+
+.shape-views [data-here] .shape-bits {
+  color: var(--accent);
+}
+
+/* No WebGL: the three views read as plain text. */
+.shape[data-flat] .shape-stage {
+  display: none;
+}
+
+.shape[data-flat] .shape-views li {
+  min-height: 0;
+  color: var(--mute);
+}
+
+@media (min-width: 640px) {
+  .shape-stage canvas {
+    height: min(48svh, 30rem);
+  }
+}
+
+@media (min-width: 900px) {
+  /* The text runs down the left; the cube holds the right from the title on. */
+  .shape {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 4.5rem;
+    align-items: start;
+  }
+
+  .shape-stage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    top: calc(var(--header) + 1.5rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .shape-stage canvas {
+    height: min(100vh - var(--header) - 6.5rem, 36rem);
+  }
+
+  .shape-views li {
+    min-height: 60vh;
+  }
+
+  /* The first view follows straight on from the introduction. */
+  .shape-views li:first-child {
+    min-height: 0;
+    padding-block: 3.5rem 2rem;
+  }
+
+  .shape[data-flat] {
+    display: block;
+  }
+}

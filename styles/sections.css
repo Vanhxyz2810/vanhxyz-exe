@@ -1,0 +1,803 @@
+/* ---- Header -------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.site-prompt {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+}
+
+.site-search {
+  display: none;
+}
+
+.site-nav {
+  position: relative;
+  display: flex;
+  margin-right: -0.875rem;
+}
+
+@media (min-width: 760px) {
+  .site-nav {
+    margin-right: 0.5rem;
+  }
+
+  .site-search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 2rem;
+    padding-inline: 0.75rem 0.375rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    color: var(--mute);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition:
+      color 140ms linear,
+      border-color 140ms linear;
+  }
+
+  .site-search:hover {
+    border-color: var(--faint);
+    color: var(--text);
+  }
+
+  .site-search kbd {
+    padding: 0.0625rem 0.375rem;
+    border-radius: 2px;
+    background: var(--panel-2);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  height: var(--header);
+  padding-inline: 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--mute);
+  transition: color 140ms linear;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  color: var(--text);
+}
+
+.site-marker {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transition:
+    transform 320ms var(--ease),
+    width 320ms var(--ease),
+    opacity 140ms linear;
+}
+
+/* ---- Section frame ------------------------------------------------------- */
+
+.section {
+  padding-top: clamp(5rem, 10vw, 8.5rem);
+}
+
+.hero + .section {
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+}
+
+.title {
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  font-weight: 540;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+  font-size: 1.375rem;
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* ---- Projects ------------------------------------------------------------ */
+
+.projects {
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.project {
+  position: relative;
+  display: grid;
+  gap: 0.75rem 3rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header) + 1rem);
+}
+
+.project-name {
+  display: flex;
+  align-items: center;
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+/* The whole row is the link. */
+.project-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-name .arrow,
+.writeup > .arrow {
+  color: var(--accent);
+  transition: transform 180ms var(--ease);
+}
+
+.project-name .arrow {
+  display: inline-block;
+  margin-left: 0.5em;
+  vertical-align: 0.08em;
+}
+
+.project:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.writeup > .arrow {
+  display: none;
+}
+
+.project-meta {
+  display: flex;
+  gap: 0 1rem;
+  color: var(--mute);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.project-text {
+  max-width: 58ch;
+  margin-top: 0.5rem;
+  color: var(--mute);
+  transition: color 180ms linear;
+}
+
+.project:hover .project-text {
+  color: var(--text);
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-content: start;
+  font-size: 0.9375rem;
+}
+
+.project-stack li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  cursor: default;
+}
+
+.no-icon,
+.project-wire {
+  display: none;
+}
+
+[data-tool] {
+  transition: color 120ms linear;
+}
+
+[data-xref] {
+  color: var(--accent);
+}
+
+/* Each project is wired to the tools it calls on. The wires light up for the
+   row being read, and for the one being pointed at. */
+@media (min-width: 900px) {
+  .project {
+    --tool: 1.875rem;
+    --wire-in: 1.75rem;
+    grid-template-columns: 9rem minmax(0, 1fr) 12rem;
+  }
+
+  .project-meta {
+    flex-direction: column;
+    padding-top: 0.625rem;
+  }
+
+  .writeup {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+  }
+
+  .writeup .project-name {
+    min-height: 0;
+    padding-top: 0.25rem;
+  }
+
+  .writeup .project-text {
+    margin-top: 0.5rem;
+  }
+
+  .writeup > .arrow {
+    display: block;
+    margin-top: 0.875rem;
+  }
+
+  /* Centres the name on the first tool, so the wire leaves it dead straight. */
+  .project-name {
+    min-height: calc(0.875rem + var(--tool));
+  }
+
+  .project-text {
+    margin-top: 0.25rem;
+  }
+
+  .project-wire {
+    display: block;
+    flex: 1;
+    height: 1px;
+    margin: 0 -3rem 0 1.5rem;
+  }
+
+  .project-stack {
+    position: relative;
+    display: block;
+    padding: 0.4375rem 0 0 var(--wire-in);
+  }
+
+  .project-stack li {
+    height: var(--tool);
+  }
+
+  .project-stack::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(0.4375rem + var(--tool) / 2);
+    bottom: calc(var(--tool) / 2);
+    width: 1px;
+  }
+
+  .project-stack li::before {
+    content: "";
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    width: calc(var(--wire-in) - 0.5rem);
+    height: 1px;
+  }
+
+  .project-wire,
+  .project-stack li::before {
+    background: linear-gradient(90deg, var(--jump) 50%, var(--line-strong) 50%) 100% 0 / 200% 100%;
+    transition: background-position 160ms linear;
+  }
+
+  .project-stack::before {
+    background: linear-gradient(var(--jump) 50%, var(--line-strong) 50%) 0 100% / 100% 200%;
+    transition: background-position 160ms linear;
+  }
+
+  .project:is(:hover, [data-here], :focus-within) .project-wire {
+    background-position: 0 0;
+    transition-duration: 280ms;
+  }
+
+  .project:is(:hover, [data-here], :focus-within) .project-stack::before {
+    background-position: 0 0;
+    transition: background-position 220ms 260ms linear;
+  }
+
+  .project:is(:hover, [data-here], :focus-within) .project-stack li::before {
+    background-position: 0 0;
+    transition: background-position 120ms calc(260ms + var(--i) * 70ms) linear;
+  }
+
+  .no-icon {
+    display: block;
+    width: 1.125rem;
+  }
+}
+
+/* ---- Skills and tools ---------------------------------------------------- */
+
+.skills-read {
+  margin-top: 2rem;
+}
+
+/* A logic analyzer lane. The skill being pointed at goes down the wire as
+   serial bits and is decoded again in the row of boxes above the trace. */
+.signal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 1rem;
+  padding-block: 0.5rem;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.signal-view {
+  position: relative;
+  height: 56px;
+  overflow: hidden;
+}
+
+/* The line at rest: high, as a serial line idles. */
+.signal-view::before {
+  content: "";
+  position: absolute;
+  inset: 31px 0 auto;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.signal-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.signal-trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.signal-frame rect {
+  fill: none;
+  stroke: var(--line-strong);
+}
+
+.signal-frame text {
+  fill: var(--text);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.signal-head {
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+/* The channel, and under it how the line is framed: 8 data bits, no parity, 1 stop bit. */
+.signal-lane {
+  line-height: 1.3;
+  color: var(--mute);
+}
+
+.signal-lane span {
+  display: block;
+  color: var(--faint);
+  font-size: 0.6875rem;
+}
+
+.skills {
+  display: grid;
+  gap: 2rem 4rem;
+  margin-top: 2.5rem;
+}
+
+.skills div {
+  position: relative;
+}
+
+/* The skill on the wire. */
+.skills [data-on]::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: -0.75rem;
+  width: 2px;
+  background: var(--accent);
+}
+
+/* Its title while it is being read: done, the letter arriving now, still to come. */
+.skills [data-reading] dt {
+  background: linear-gradient(
+    90deg,
+    var(--text) var(--lit-from, 0px),
+    var(--accent) var(--lit-from, 0px),
+    var(--accent) var(--lit-to, 0px),
+    var(--faint) var(--lit-to, 0px)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* In one column the lane stays in sight while the list is read past it. */
+@media (max-width: 639px) {
+  .signal {
+    position: sticky;
+    top: var(--header);
+    z-index: 1;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    /* The header's own rule is right above it. */
+    border-top: 0;
+  }
+}
+
+.skills dt {
+  font-size: 1.125rem;
+  font-weight: 540;
+  letter-spacing: -0.015em;
+}
+
+.skills div:nth-child(-n + 3) dt {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.skills div:nth-child(-n + 3) dd {
+  margin-top: 0.375rem;
+}
+
+.skills dd {
+  max-width: 46ch;
+  margin-top: 0.125rem;
+  color: var(--mute);
+}
+
+.tools-stage {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.tools-primary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+/* Dust that gathers into the icons. It reaches past the list on every side,
+   so it has room to drift in from. */
+.tools-dust {
+  position: absolute;
+  top: -5rem;
+  left: -1rem;
+  width: calc(100% + 2rem);
+  height: calc(100% + 10rem);
+  pointer-events: none;
+}
+
+/* Only once the dust is ready do the icons wait for it. */
+.tools-stage[data-armed] .tools-primary svg {
+  opacity: calc(var(--settle, 1) * (1 - var(--burst, 0)));
+}
+
+.tools-primary .tool {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  line-height: 1.3;
+}
+
+.tools-primary .tool-name {
+  font-weight: 500;
+}
+
+.tools-rest {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.tools-rest dt {
+  color: var(--mute);
+}
+
+.tools-rest ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.tools-rest .tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tools-more {
+  margin-top: 1.5rem;
+}
+
+.tools-more summary {
+  width: fit-content;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.tools-more summary:hover {
+  color: var(--text);
+}
+
+.tools-more .tools-rest {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 640px) {
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tools-primary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tools-rest > div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Three leads across the top, the other five beneath them. */
+  .skills {
+    grid-template-columns: repeat(15, 1fr);
+    gap: 3rem 1.25rem;
+  }
+
+  .skills div {
+    grid-column: span 3;
+  }
+
+  .skills div:nth-child(-n + 3) {
+    grid-column: span 5;
+  }
+
+  .tools-primary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- About --------------------------------------------------------------- */
+
+.about {
+  display: grid;
+  gap: 2.5rem 5rem;
+  margin-top: 2.5rem;
+}
+
+.about-story {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 50ch;
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+
+.about-side {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  color: var(--mute);
+}
+
+.about-side :is(b, h3) {
+  font-weight: 540;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A straight run of nodes. The wire fills as you read down. */
+.timeline {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.timeline::after,
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.8rem;
+  width: 1px;
+  height: 100%;
+  background: var(--line-strong);
+}
+
+.timeline::after {
+  height: var(--at, 0px);
+  background: var(--jump);
+  transition: height 360ms var(--ease);
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  gap: 0 3rem;
+  padding: 0 0 1.75rem 2rem;
+  color: var(--mute);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0.5rem;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--faint);
+  background: var(--bg);
+  transition:
+    background-color 200ms linear,
+    border-color 200ms linear;
+}
+
+.timeline li[data-past]::before {
+  border-color: var(--jump);
+  background: var(--jump);
+}
+
+.timeline-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline h4 {
+  font-weight: 540;
+  color: var(--text);
+}
+
+.timeline p {
+  max-width: 58ch;
+}
+
+@media (min-width: 640px) {
+  .timeline li {
+    grid-template-columns: 5rem 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: 7fr 4fr;
+  }
+}
+
+/* ---- Contact and footer -------------------------------------------------- */
+
+.contact-intro {
+  max-width: 50ch;
+  margin-top: 1.25rem;
+  color: var(--mute);
+  font-size: 1.125rem;
+}
+
+.contact-mail {
+  margin-top: 2.5rem;
+}
+
+.contact-mail .link {
+  font-size: clamp(1.5rem, 1rem + 3.4vw, 3.25rem);
+  font-weight: 480;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-underline-offset: 0.2em;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--mute);
+}
+
+.contact-actions .link {
+  color: var(--text);
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.socials li > * {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 0.375rem;
+  line-height: 1.4;
+}
+
+.socials .arrow {
+  display: inline-block;
+  margin-left: 0.375rem;
+}
+
+.socials a:hover .arrow {
+  color: var(--accent);
+}
+
+.socials svg {
+  color: var(--mute);
+  transition: color 140ms linear;
+}
+
+.socials a:hover svg {
+  color: var(--text);
+}
+
+.socials-handle {
+  color: var(--mute);
+  font-size: 0.9375rem;
+}
+
+.site-footer {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 480px) {
+  .site-name {
+    display: none;
+  }
+
+  .site-header nav {
+    width: 100%;
+  }
+
+  .site-nav {
+    flex: 1;
+    justify-content: space-between;
+    margin-inline: -0.5rem;
+  }
+
+  .site-nav a {
+    padding-inline: 0.5rem;
+  }
+}

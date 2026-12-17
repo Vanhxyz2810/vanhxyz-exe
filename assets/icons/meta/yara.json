@@ -1,0 +1,8 @@
+{
+  "slug": "yara",
+  "title": "YARA",
+  "hex": "C42A2B",
+  "source": "https://raw.githubusercontent.com/VirusTotal/yara/master/extra/logo.svg",
+  "license": "BSD-3-Clause (VirusTotal/yara)",
+  "method": "downloaded"
+}

@@ -1,0 +1,682 @@
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-top: clamp(1.75rem, 5.5vh, 3.25rem);
+}
+
+/* ---- Name: the file's bytes sit inside the letters, behind a lens --------- */
+
+.name {
+  --x: 0px;
+  --y: 0px;
+  --r: 0px;
+  --k: 0;
+  --lens: circle var(--r) at var(--x) var(--y);
+  display: grid;
+  width: fit-content;
+  font-size: clamp(3.5rem, 2rem + 6vw, 6.75rem);
+  font-weight: 560;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  margin-left: -0.04em;
+  cursor: crosshair;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Three copies of the name on one spot. The padding keeps a mask from cutting
+   off the parts of letters that hang outside the line. */
+.name > span {
+  grid-area: 1 / 1;
+  padding: 0.14em 0.1em;
+  margin: -0.14em -0.1em;
+}
+
+.name-solid {
+  mask-image: radial-gradient(var(--lens), rgb(0 0 0 / calc(1 - var(--k) * 0.95)) 66%, #000);
+}
+
+.name-bytes {
+  color: transparent;
+  background: var(--cool) 0 0 / 100% 100% no-repeat;
+  background-clip: text;
+  opacity: var(--k);
+  mask-image: radial-gradient(var(--lens), #000 74%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.name-bytes::before {
+  content: attr(data-name);
+}
+
+.name-hot {
+  background-image: var(--hot);
+  mask-image: radial-gradient(
+    circle calc(var(--r) * 0.8) at var(--x) var(--y),
+    #000 38%,
+    transparent
+  );
+}
+
+.hero-role {
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.hero-statement {
+  max-width: 34ch;
+  margin-top: 0.875rem;
+  font-size: 1.0625rem;
+  color: var(--mute);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 1.75rem;
+}
+
+.hero-actions .button {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+}
+
+/* ---- Memory: the encrypted text, decoded in step with the loop ----------- */
+
+.memory {
+  --cols: 12;
+  margin-top: clamp(2rem, 4vh, 3rem);
+  max-width: 30rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.memory-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.5rem;
+  color: var(--mute);
+}
+
+.memory-head button {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.memory-head button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.memory-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.75rem;
+}
+
+.memory-hex,
+.memory-ascii {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  color: var(--faint);
+}
+
+.memory-ascii {
+  grid-template-columns: repeat(var(--cols), 1.05ch);
+  white-space: pre;
+}
+
+.memory-hex [data-plain] {
+  color: var(--mute);
+}
+
+.memory-ascii [data-plain] {
+  color: var(--text);
+}
+
+:is(.memory, .file) [data-head] {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+/* The byte of the letter being pointed at in the name. */
+:is(.memory, .file) [data-ref] {
+  color: var(--accent) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---- Frame ---------------------------------------------------------------- */
+
+.frame {
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.frame-head,
+.frame-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0 1rem;
+  background: var(--panel);
+}
+
+.frame-head {
+  min-height: 2.875rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+}
+
+.frame-name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 500;
+}
+
+.frame-name svg {
+  color: var(--accent);
+}
+
+.frame-tabs {
+  display: flex;
+  align-self: stretch;
+}
+
+.frame-tabs button {
+  position: relative;
+  padding-inline: 0.625rem;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color 140ms linear;
+}
+
+.frame-tabs button:hover,
+.frame-tabs [aria-pressed="true"] {
+  color: var(--text);
+}
+
+.frame-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 220ms var(--ease);
+}
+
+.frame-tabs [aria-pressed="true"]::after {
+  transform: none;
+}
+
+.frame-meta {
+  display: flex;
+  gap: 1.25ch;
+  margin-left: auto;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.frame-body {
+  position: relative;
+}
+
+/* The graph always sets the height, so switching views never moves the page. */
+.frame-body:not([data-view="graph"]) .graph {
+  visibility: hidden;
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 0.75rem 1rem;
+  container-type: inline-size;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.pane[hidden] {
+  display: none;
+}
+
+.pane:focus-visible {
+  outline-offset: -2px;
+}
+
+.pane .button {
+  margin-top: 0.75rem;
+}
+
+.frame-foot {
+  min-height: 3.625rem;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.frame-status {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.frame-status::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.frame-status[data-status="running"]::before {
+  background: var(--accent);
+}
+.frame-status[data-status="exited"]::before {
+  background: var(--taken);
+}
+.frame-status[data-status="traced"]::before {
+  background: var(--not-taken);
+}
+
+.frame-more {
+  display: none;
+}
+
+/* ---- Graph ---------------------------------------------------------------- */
+
+.graph {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: start;
+  column-gap: 3rem;
+  row-gap: 1.875rem;
+  padding: 1.5rem 2.25rem 1.5rem 0.75rem;
+  background: radial-gradient(#1a1f27 1px, transparent 1px) 0 0 / 18px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.graph-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.graph-edges g {
+  --wire: var(--jump);
+}
+.graph-edges [data-kind="taken"] {
+  --wire: var(--taken);
+}
+.graph-edges [data-kind="fallthrough"] {
+  --wire: var(--not-taken);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1;
+  opacity: 0.42;
+}
+
+.edge-arrow {
+  fill: var(--wire);
+  opacity: 0.75;
+}
+
+.edge-live {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.edge-live[data-seen] {
+  stroke-dashoffset: 0;
+}
+
+.edge-live[data-flow] {
+  stroke-dasharray: 0.05 0.035;
+  animation: wire-flow 420ms linear infinite;
+}
+
+@keyframes wire-flow {
+  from {
+    stroke-dashoffset: 0.085;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.node {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  transition: border-color 160ms linear;
+}
+
+.node[data-seen] {
+  border-color: #4a5361;
+}
+
+.node[data-hot] {
+  border-color: var(--accent);
+}
+
+.node-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.1875rem 0.625rem;
+  background: var(--panel-2);
+  color: var(--mute);
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* A block that is folded away says so; an open one needs no marker. */
+.node-label[aria-expanded="false"]::before {
+  content: "";
+  border: 3.5px solid transparent;
+  border-left: 5px solid var(--mute);
+  border-right: 0;
+}
+
+.node-label span:last-child {
+  margin-left: auto;
+  padding-left: 1.5rem;
+}
+
+.node-label span:first-of-type {
+  color: var(--text);
+}
+
+.node-label:hover,
+.node-label:hover::before {
+  color: var(--text);
+  border-left-color: var(--text);
+}
+
+.node-label[aria-expanded="true"] {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.node ol {
+  padding: 0.25rem 0;
+}
+
+.node li {
+  display: flex;
+  gap: 1ch;
+  padding: 0 0.625rem;
+  white-space: pre;
+}
+
+:is(.node, .listing) b {
+  min-width: 5ch;
+  font-weight: 400;
+  color: var(--text);
+}
+
+:is(.node, .listing) i {
+  font-style: normal;
+  color: var(--comment);
+  margin-left: auto;
+  padding-left: 1.5ch;
+}
+
+[data-line][data-ip] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.t-reg {
+  color: var(--reg);
+}
+.t-num {
+  color: var(--num);
+}
+.t-label {
+  color: var(--label);
+}
+
+.frame [data-same] {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: #fff;
+}
+
+[data-block="start"] {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: center;
+}
+[data-block="setup"] {
+  grid-area: 2 / 2;
+  justify-self: center;
+}
+[data-block="decode"] {
+  grid-area: 3 / 2;
+  justify-self: center;
+}
+[data-block="print"] {
+  grid-area: 4 / 2;
+  justify-self: center;
+}
+[data-block="traced"] {
+  grid-area: 3 / 1;
+  align-self: center;
+}
+[data-block="exit"] {
+  grid-area: 5 / 1 / 6 / 3;
+  justify-self: center;
+}
+
+/* ---- Assembly and hex views ----------------------------------------------- */
+
+.listing {
+  min-width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.0625rem;
+}
+
+.listing li {
+  display: flex;
+  gap: 1ch;
+  padding-inline: 0.25rem;
+  white-space: pre;
+}
+
+.listing p {
+  padding-inline: 0.25rem;
+}
+
+.listing-address {
+  width: 8ch;
+  color: var(--mute);
+}
+
+.listing-bytes {
+  width: 21ch;
+  color: var(--faint);
+}
+
+.file {
+  --cols: 16;
+  display: grid;
+  grid-template-columns: 5ch 1fr auto;
+  column-gap: 1.5ch;
+  font-family: var(--font-mono);
+  font-size: min(0.8125rem, calc(100cqw / 45));
+  line-height: 1.125rem;
+  color: var(--mute);
+}
+
+.file-offsets {
+  display: grid;
+  grid-auto-rows: 1.125rem;
+  align-content: start;
+  color: var(--faint);
+}
+
+.file-offsets span:nth-child(even) {
+  display: none;
+}
+
+.file-hex,
+.file-ascii {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-rows: 1.125rem;
+  text-align: center;
+  white-space: pre;
+}
+
+.file-ascii {
+  grid-template-columns: repeat(var(--cols), 1.05ch);
+}
+
+.file [data-r="code"] {
+  color: var(--reg);
+}
+
+.file [data-r="text"]:not([data-head]) {
+  color: var(--faint);
+}
+
+.file [data-plain] {
+  color: var(--text) !important;
+}
+
+@media (min-width: 1120px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6.2fr);
+    gap: 4.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero {
+    padding-top: 1.75rem;
+  }
+
+  .hero-role {
+    max-width: 15ch;
+    margin-top: 1rem;
+  }
+
+  .memory {
+    display: none;
+  }
+
+  .frame-head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0;
+  }
+
+  .frame-name,
+  .frame-meta {
+    line-height: 2.875rem;
+  }
+
+  .frame-tabs {
+    order: 3;
+    width: calc(100% + 1.25rem);
+    margin-inline: -0.625rem;
+    height: 2.75rem;
+  }
+
+  .graph {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem 1.25rem 1.25rem 1rem;
+    font-size: min(0.75rem, 3.1vw);
+  }
+
+  .graph .node {
+    grid-area: auto;
+    align-self: auto;
+    justify-self: stretch;
+  }
+
+  .node-label {
+    min-height: 2rem;
+  }
+
+  /* Closed: the first block and a way in. The rest would push the projects
+     several screens down. */
+  .frame:not([data-open]) :is(.frame-tabs, .frame-foot) {
+    display: none;
+  }
+
+  .frame:not([data-open]) .frame-body {
+    height: 9.75rem;
+    overflow: hidden;
+  }
+
+  .frame:not([data-open]) .frame-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    width: 100%;
+    min-height: 2.75rem;
+    border-top: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--accent);
+    font-size: 0.9375rem;
+  }
+
+  .frame-foot {
+    flex-wrap: wrap;
+    padding-block: 0.625rem;
+  }
+
+  .frame-status {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .file {
+    --cols: 8;
+    font-size: min(0.8125rem, calc(100cqw / 25));
+  }
+
+  .file-offsets span:nth-child(even) {
+    display: block;
+  }
+
+  .listing-bytes {
+    display: none;
+  }
+}
